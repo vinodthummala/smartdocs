@@ -1,0 +1,102 @@
+/* Reference-inspired premium dashboard redesign */
+:root {
+  --canvas: #eef2f8;
+  --sidebar: #111c33;
+  --sidebar-2: #16233e;
+  --blue: #5b7cfa;
+  --blue-bright: #718dfd;
+  --cyan: #58c3cc;
+  --ink: #18243a;
+  --muted: #738096;
+  --line: #dde4ef;
+  --surface: #fff;
+  --green: #25a777;
+  --green-soft: #eaf8f2;
+  --orange: #d68a2d;
+  --orange-soft: #fff4df;
+  --red: #dc5b67;
+  --red-soft: #fff0f1;
+  --shadow: 0 14px 40px rgba(25,39,74,.09);
+}
+
+body {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(91,124,250,.09), transparent 25%),
+    linear-gradient(135deg, #f4f7fb 0%, #edf2f8 100%);
+}
+
+/* Restore the clean original top-navigation dashboard */
+.topbar {
+  position: sticky;
+  width: auto;
+  height: 68px;
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  flex-direction: initial;
+  align-items: center;
+  gap: 18px;
+  left: auto;
+  padding: 0 38px;
+  background: linear-gradient(100deg, rgba(255,255,255,.98), rgba(248,250,255,.98));
+  border: 0;
+  border-bottom: 1px solid #e5e9f2;
+  border-right: 0;
+  box-shadow: 0 8px 24px rgba(32,48,82,.055);
+}
+.brand { height: auto; color: #102554; padding: 0; }
+.brand-mark { background: linear-gradient(145deg,#102554,#3158d5); }
+.main-nav {
+  height: 100%;
+  flex: initial;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 5px;
+  margin: 0 0 0 52px;
+  padding: 0;
+}
+.main-nav .nav-label { display:none; }
+.main-nav a {
+  height: 100%;
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #68738a;
+  box-shadow: none;
+  font-size:14px;
+}
+.main-nav a svg { display:none; }
+.main-nav a.active { color:#102554; border:0; background:transparent; box-shadow:none; }
+.main-nav a.active::after { content:""; position:absolute; left:14px; right:14px; bottom:0; height:3px; border-radius:3px 3px 0 0; background:#3158d5; }
+.account-area { display:flex; align-items:center; margin:0; padding:0; border:0; }
+.account-area .environment { display:inline-flex; height:34px; border:1px solid #e5e9f2; border-radius:99px; background:#fafbfe; color:#68738a; padding:0 11px; }
+.account-area .icon-button { display:grid; }
+.account-area .avatar { width:38px; height:38px; background:linear-gradient(145deg,#dde6ff,#cbd8ff); color:#102554; }
+.app-shell { margin-left:0; max-width:1360px; padding:34px 38px 64px; }
+.metric-grid { display:none; }
+.upload-section { grid-template-columns:minmax(0,1fr) 300px; }
+
+@media (max-width:850px) {
+  .topbar { width:auto; height:68px; display:flex; justify-content:space-between; padding:0 20px; }
+  .topbar .brand { flex:1; }
+  .topbar .main-nav { display:flex; height:100%; margin:0; }
+  .topbar .main-nav a { font-size:12px; padding:0 8px; }
+  .topbar .account-area { margin:0; }
+  .app-shell { margin-left:0; padding:26px 20px 48px; }
+  .upload-section { grid-template-columns:1fr; }
+  .process-card { display:block; }
+}
+
+@media (max-width:560px) {
+  .topbar { height:62px; padding:0 14px; }
+  .topbar .main-nav { display:none; }
+  .topbar .environment { display:none; }
+  .topbar .account-area .icon-button { display:none; }
+  .app-shell { padding:20px 12px 40px; }
+  .process-card { display:none; }
+}

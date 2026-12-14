@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartDocs — Invoice Operations</title>
+  <meta name="theme-color" content="#102554">
+  <link rel="stylesheet" href="premium.css?v=20261214">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="SmartDocs home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>
+      </span>
+      <span>SmartDocs</span>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#review" title="Review uploaded invoices">Review</a>
+      <a href="#details" title="View invoice details">Invoices</a>
+      <a href="#validationSection" title="View validation exceptions">Exceptions</a>
+    </nav>
+
+    <div class="account-area">
+      <span class="environment"><i></i> Demo workspace</span>
+      <button class="icon-button" type="button" title="Notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        <span class="notification-dot"></span>
+      </button>
+      <div class="avatar" title="Current clerk">AC</div>
+    </div>
+  </header>
+
+  <main class="app-shell" id="review">
+    <section class="page-heading">
+      <div>
+        <div class="breadcrumb"><span>Accounts payable</span><b>/</b><span>Invoice review</span></div>
+        <h1>Invoice review</h1>
+        <p>Upload, validate and approve supplier invoices with confidence.</p>
+      </div>
+      <div class="heading-actions">
+        <button id="newInvoice" class="button secondary" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          New invoice
+        </button>
+      </div>
+    </section>
+
+    <section id="uploadPanel" class="upload-section">
+      <div class="upload-card">
+        <input id="fileInput" type="file" accept="application/pdf,image/png,image/jpeg" hidden>
+        <button id="uploadButton" class="upload-box" type="button">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+          </span>
+          <span class="upload-copy">
+            <strong>Drop an invoice here or browse</strong>
+            <span>PDF, PNG or JPG · maximum 10 MB</span>
+          </span>
+          <span class="upload-action">Choose file</span>
+        </button>
+        <p id="uploadError" class="error" role="alert"></p>
+      </div>
+
+      <aside class="process-card">
+        <p class="section-label">REVIEW PROCESS</p>
+        <ol class="process-list">
+          <li class="active"><span>1</span><div><strong>Upload document</strong><small>PDF or scanned image</small></div></li>
+          <li><span>2</span><div><strong>AI extraction</strong><small>Fields and line items</small></div></li>
+          <li><span>3</span><div><strong>Clerk verification</strong><small>Review and approve</small></div></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section id="reviewPanel" class="review-grid" hidden>
+      <article class="document-card surface">
+        <div class="card-heading">
+          <div>
+            <p class="section-label">SOURCE DOCUMENT</p>
+            <h2 id="documentName">Invoice</h2>
+          </div>
+          <span id="documentStatus" class="status-pill">Processing</span>
+        </div>
+
+        <div class="preview-toolbar">
+          <span>Document preview</span>
+          <button class="icon-button compact" type="button" title="Fit document to view" aria-label="Fit document to view">
+            <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          </button>
+        </div>
+
+        <div class="preview">
+          <div class="mock-page">
+            <div class="mock-logo">NORTHBRIDGE</div>
+            <div class="mock-title">INVOICE</div>
+            <div class="mock-meta"><span></span><span></span><span></span></div>
+            <div class="mock-table"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="mock-total">TOTAL <strong id="previewTotal">£0.00</strong></div>
+          </div>
+        </div>
+        <p id="demoNotice" class="demo-notice"></p>
+      </article>
+
+      <article class="details-card surface" id="details">
+        <div id="decisionBanner" class="decision-banner">
+          <div class="decision-main">
+            <span id="decisionIcon" class="decision-icon">•</span>
+            <div><strong id="decisionTitle">Checking invoice</strong><p id="decisionText">Validating extracted values.</p></div>
+          </div>
+          <span id="overallConfidence" class="confidence-chip">— confidence</span>
+        </div>
+
+        <section class="detail-section">
+          <div class="section-heading">
+            <div><p class="section-label">EXTRACTED DATA</p><h3>Supplier details</h3></div>
+            <span class="last-saved">Review required</span>
+          </div>
+          <div class="field-grid">
+            <label class="field span-2">Vendor
+              <span class="input-wrap"><input id="vendor" type="text"><span class="confidence" id="vendorConfidence"></span></span>
+            </label>
+            <label class="field">Invoice number
+              <span class="input-wrap"><input id="invoiceNumber" type="text"><span class="confidence" id="invoiceConfidence"></span></span>
+            </label>
+            <label class="field">Issue date
+              <span class="input-wrap"><input id="issueDate" type="date"><span class="confidence" id="issueConfidence"></span></span>
+            </label>
+            <label class="field">Due date
+              <span class="input-wrap"><input id="dueDate" type="date"><span class="confidence" id="dueConfidence"></span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="detail-section line-section">
+          <div class="section-heading">
+            <div><p class="section-label">ITEMS</p><h3>Line items</h3></div>
+            <button id="addLine" class="text-button" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add line
+            </button>
+          </div>
+
+          <div class="line-toolbar">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input id="lineSearch" type="search" placeholder="Search line items" aria-label="Search line items">
+            </label>
+            <select id="lineFilter" aria-label="Filter line items">
+              <option value="all">All amounts</option>
+              <option value="high">£500 and above</option>
+              <option value="low">Below £500</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table id="lineTable">
+              <thead>
+                <tr>
+                  <th><button type="button" class="sort-button" data-sort="description">Description <span>↕</span></button></th>
+                  <th><button type="button" class="sort-button" data-sort="quantity">Qty <span>↕</span></button></th>
+                  <th><button type="button" class="sort-button" data-sort="amount">Amount <span>↕</span></button></th>
+                  <th><button type="button" class="sort-button" data-sort="confidence">Confidence <span>↕</span></button></th>
+                </tr>
+              </thead>
+              <tbody id="lineItems"></tbody>
+            </table>
+            <p id="emptyLines" class="empty-lines" hidden>No matching line items</p>
+          </div>
+        </section>
+
+        <section class="total-section">
+          <div class="totals-card">
+            <div><span>Subtotal</span><strong id="subtotal">£0.00</strong></div>
+            <div><span>VAT</span><strong id="vat">£0.00</strong></div>
+            <div class="grand-total"><span>Total amount</span><strong id="total">£0.00</strong></div>
+          </div>
+        </section>
+
+        <section id="validationSection" class="warnings-section">
+          <div class="section-heading"><div><p class="section-label">VALIDATION</p><h3>Review alerts</h3></div></div>
+          <div id="warnings"></div>
+        </section>
+
+        <footer class="actions">
+          <button id="reviewButton" class="button secondary" type="button">Mark for review</button>
+          <button id="approveButton" class="button primary" type="button">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+            Approve data
+          </button>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <div id="loadingOverlay" class="loading-overlay" hidden>
+    <div class="loading-card">
+      <span class="spinner"></span>
+      <strong>Analysing invoice</strong>
+      <p>Extracting fields and checking validation rules…</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastIcon" class="toast-icon">✓</span>
+    <div><strong id="toastTitle">Success</strong><p id="toastMessage"></p></div>
+    <button id="toastClose" type="button" aria-label="Close notification">×</button>
+  </div>
+
+  <script src="app.js?v=original20261214"></script>
+</body>
+</html>
